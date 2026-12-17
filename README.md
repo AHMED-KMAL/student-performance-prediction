@@ -56,9 +56,17 @@ The app needs Tkinter. On Windows it ships with Python, on Linux install `python
 ## Results
 ![Model comparison](./sp-model-comparison.png)
 
+Accuracy and F1 for the three classifiers.
+
 ![Elbow method and silhouette score](./sp-elbow-silhouette.png)
 
+Choosing k with the elbow method and the silhouette score.
+
+
 ![K-means student clusters](./sp-kmeans-clusters.png)
+
+The four student profiles on the first two PCA components.
+
 
 ## Authors
 
