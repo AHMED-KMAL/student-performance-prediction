@@ -53,6 +53,13 @@ python app.py
 
 The app needs Tkinter. On Windows it ships with Python, on Linux install `python3-tk`.
 
+## Results
+![Model comparison](./sp-model-comparison.png)
+
+![Elbow method and silhouette score](./sp-elbow-silhouette.png)
+
+![K-means student clusters](./sp-kmeans-clusters.png)
+
 ## Authors
 
 Ahmed Mohamed, Group AI 1.
