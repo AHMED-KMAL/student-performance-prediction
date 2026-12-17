@@ -69,4 +69,4 @@ The four student profiles on the first two PCA components.
 
 ## Authors
 
-Ahmed Mohamed Mahmoud 
+Ahmed Kamal 
