@@ -62,4 +62,4 @@ The app needs Tkinter. On Windows it ships with Python, on Linux install `python
 
 ## Authors
 
-Ahmed Mohamed, Group AI 1.
+Ahmed Mohamed Mahmoud 
