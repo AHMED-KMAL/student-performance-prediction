@@ -43,7 +43,17 @@ Linear Regression performs better on all three test metrics. Both R² scores are
 
 **Clustering**
 
-K-Means with K = 4 splits the students into four profiles, with a silhouette score of 0.184. Average grade per cluster runs from 8.41 for the high-risk group to 13.68 for the top performers.
+K-Means with K = 3 groups the students into three profiles, using the same seven numeric features as the app: past class failures, weekly study time, parents' education, school absences, going out with friends, and workday alcohol consumption. The final grade is not used to build the clusters; it is only used to describe them afterwards.
+
+| Cluster | Students | Avg final grade | Pass rate | Profile |
+| --- | --- | --- | --- | --- |
+| 0 | 474 | 11.27 | 80% | Low parents' education, few past failures |
+| 1 | 396 | 12.49 | 87% | Highest parents' education, fewest past failures |
+| 2 | 174 | 8.93 | 51% | Most past failures and absences, most going out, highest workday alcohol |
+
+The silhouette score is 0.193, so the groups overlap heavily and are rough profiles rather than distinct student types. K = 3 was chosen because the groups stay the same across random seeds and each one is large enough to describe, not because it scored best: the silhouette has no clear peak and reaches 0.220 at K = 5.
+
+Cluster numbers are K-Means labels, not a ranking.
 
 ## What the data says
 
@@ -74,7 +84,7 @@ Choosing k with the elbow method and the silhouette score.
 
 ![K-means student clusters](./sp-kmeans-clusters.png)
 
-The four student profiles on the first two PCA components.
+The three student profiles on the first two PCA components.
 
 
 ## Authors

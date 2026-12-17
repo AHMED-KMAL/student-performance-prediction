@@ -38,6 +38,7 @@ POLY_TOP_FEATURES = [
     "weekly_study_time",
     "school_absences",
 ]
+CLUSTER_K = 3  # keep equal to BEST_K in student_performance.ipynb
 CLUSTER_FEATURES = [
     "past_class_failures",
     "weekly_study_time",
@@ -170,17 +171,17 @@ class Models:
             "Classifies Pass/Fail (>=10). Test F1 = %.3f." % f1_score(ycb, logr.predict(Xd))
         )
 
-        # 4. K-Means Clustering (K=3 on key academic/lifestyle features)
+        # 4. K-Means Clustering (K=3 on the same 7 features as the notebook)
         cl_cols = [c for c in CLUSTER_FEATURES if c in self.features]
         self.cl_cols = cl_cols
         self.kpre = Pipeline([("i", SimpleImputer(strategy="median")), ("s", StandardScaler())])
         X_cl = self.kpre.fit_transform(d[cl_cols])
-        self.km = KMeans(n_clusters=4, random_state=SEED, n_init=10).fit(X_cl)
+        self.km = KMeans(n_clusters=CLUSTER_K, random_state=SEED, n_init=10).fit(X_cl)
         d["cluster"] = self.km.labels_
         self.cl = d.groupby("cluster")["final_grade"].agg(["size", "mean"])
         sil = silhouette_score(X_cl, self.km.labels_)
         self.score["K-Means"] = (
-            "Groups students into 4 clusters (Silhouette = %.3f)." % sil
+            "Groups students into %d clusters (Silhouette = %.3f)." % (CLUSTER_K, sil)
         )
 
         # 5. Naive Bayes (GaussianNB)
