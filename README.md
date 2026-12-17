@@ -12,10 +12,9 @@ Predicting whether a student passes (final grade >= 10) and what their final gra
 
 ## The data
 
-Each row is one student. The features cover four areas: demographics (age, gender, home area), family background (parents' education, family size, parent status), academic habits (weekly study time, past class failures, absences) and lifestyle (internet access, going out, alcohol consumption, extracurricular activities).
+The notebook and app use the included [`student.csv`](./student.csv). It combines 395 Mathematics records and 649 Portuguese records from the [UCI Student Performance dataset](https://archive.ics.uci.edu/dataset/320/student), also available on Kaggle as [Student Alcohol Consumption](https://www.kaggle.com/datasets/uciml/student-alcohol-consumption).
 
-The target is `final_grade`, from 0 to 20, and a student passes at 10 or above. 78% of the students in the data pass.
-
+The included CSV keeps selected columns, renames fields and category labels, and adds a `subject` column. Some students appear in both subjects. The target, `final_grade` (0 to 20), comes from the original `G3` column. Use the included CSV to run the project because the original files have a different layout.
 ## Models and results
 
 **Classification (pass / fail)**
