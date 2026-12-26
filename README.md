@@ -2,12 +2,15 @@
 
 Predicting whether a student passes (final grade >= 10) and what their final grade will be, using demographic, family and study-habit data. Built as a course project for the AI / Deep Learning module.
 
+**Live demo:** [ahmed-student-performance.streamlit.app](https://ahmed-student-performance.streamlit.app). Change a student's inputs in the sidebar and all six models answer straight away.
+
 ## What is in here
 
 | File | What it is |
 | --- | --- |
 | `student_performance.ipynb` | The full analysis: cleaning, exploration, correlation, outliers, encoding, then six models |
-| `app.py` | A desktop app (Tkinter) where you change a student's inputs and see all six models answer live |
+| `streamlit_app.py` | The web version of the app, the one behind the live demo |
+| `app.py` | The same app as a desktop program (Tkinter), for running offline |
 | `student.csv` | The dataset, 1,044 rows and 22 columns |
 
 ## The data
@@ -66,10 +69,11 @@ Cluster numbers are K-Means labels, not a ranking.
 ```bash
 pip install -r requirements.txt
 jupyter notebook student_performance.ipynb
+streamlit run streamlit_app.py
 python app.py
 ```
 
-The app needs Tkinter. On Windows it ships with Python, on Linux install `python3-tk`.
+`streamlit run` opens the web version on your machine. `python app.py` opens the desktop version, which needs Tkinter: on Windows it ships with Python, on Linux install `python3-tk`.
 
 ## Results
 
